@@ -17,17 +17,20 @@ interface Props {
 }
 
 const {
-  title = 'paras.studio — Computer Vision & Applied AI Engineer',
+  title = 'Paras — Computer Vision & Applied AI Engineer',
   description = 'Portfolio of Paras: practical computer vision, deep learning, and applied AI engineering case studies.',
   image = '/og-default.png',
-  imageAlt = 'paras.studio — Paras · Computer Vision & Applied AI',
+  imageAlt = 'Paras — Computer Vision & Applied AI',
   type = 'website',
   noindex = false,
 } = Astro.props;
 
-const siteOrigin = Astro.site ?? new URL('https://paras.studio');
-const canonicalUrl = new URL(Astro.url.pathname, siteOrigin).toString();
-const ogImageUrl = new URL(image, siteOrigin).toString();
+const canonicalUrl = Astro.site
+  ? new URL(Astro.url.pathname, Astro.site).toString()
+  : Astro.url.toString();
+const ogImageUrl = Astro.site
+  ? new URL(image, Astro.site).toString()
+  : image;
 
 const year = new Date().getFullYear();
 
@@ -53,7 +56,7 @@ const navLinks = [
 
     <!-- Open Graph -->
     <meta property="og:type" content={type} />
-    <meta property="og:site_name" content="paras.studio" />
+    <meta property="og:site_name" content="Paras" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
@@ -96,7 +99,7 @@ const navLinks = [
           href="/"
           class="font-mono text-sm font-medium tracking-tight text-text transition-colors hover:text-accent"
         >
-          paras.studio
+          Paras
         </a>
 
         <div class="flex items-center gap-5 sm:gap-6">
@@ -163,7 +166,7 @@ const navLinks = [
 
     <footer class="border-t border-border bg-bg">
       <div class="mx-auto flex max-w-4xl flex-col gap-3 px-6 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-        <p class="font-mono text-xs">© {year} paras.studio</p>
+        <p class="font-mono text-xs">© {year} Paras</p>
         <nav aria-label="Footer" class="flex items-center gap-5">
           {
             navLinks.map((link) => (

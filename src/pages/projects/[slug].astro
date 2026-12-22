@@ -15,11 +15,11 @@ const { project } = Astro.props;
 const { Content } = await render(project);
 
 const seoTitles: Record<string, string> = {
-  'fas-swin': 'Face Anti-Spoofing (Swin + Fourier) — paras.studio',
-  'neural-face': 'Neural Face: Detection & Recognition — paras.studio',
+  'fas-swin': 'Face Anti-Spoofing (Swin + Fourier) — Paras',
+  'neural-face': 'Neural Face: Detection & Recognition — Paras',
 };
 
-const pageTitle = seoTitles[project.id] ?? `${project.data.title} — paras.studio`;
+const pageTitle = seoTitles[project.id] ?? `${project.data.title} — Paras`;
 ---
 
 <Layout

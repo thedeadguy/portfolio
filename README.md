@@ -1,8 +1,8 @@
-# paras.studio
+# Paras — Portfolio
 
 Personal portfolio and technical case studies for Paras — focused on Computer Vision and Applied AI engineering.
 
-<!-- Live site: [https://paras.studio](https://paras.studio) -->
+Live site: [https://itsparas.workers.dev](https://itsparas.workers.dev)
 
 ## Stack
 
