@@ -1,16 +1,211 @@
 ---
+import { getCollection } from "astro:content";
+import ProjectCard from "../components/ProjectCard.astro";
+import Layout from "../layouts/Layout.astro";
+
+const projects = (await getCollection("projects")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+
+const skills = [
+  {
+    group: "Languages",
+    items: "Python, Rust, SQL, TypeScript",
+  },
+  {
+    group: "CV / ML",
+    items:
+      "PyTorch, timm, OpenCV, Swin Transformer, RetinaFace, MTCNN, FaceNet",
+  },
+  {
+    group: "Tools",
+    items: "PyQt5, uv, Git, Linux, Astro",
+  },
+];
+
+const emailAddress = "hello@paras.studio";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout
+  title="paras.studio — Computer Vision & Applied AI Engineer"
+  description="Portfolio of Paras: practical computer vision, deep learning, and applied AI engineering case studies including face anti-spoofing and recognition."
+>
+  <!-- Hero -->
+  <section class="py-12 sm:py-16">
+    <p class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--muted)]">
+      PARAS &middot; COMPUTER VISION &amp; APPLIED AI
+    </p>
+    <h1 class="mt-3 max-w-2xl text-3xl font-semibold tracking-tight text-[var(--text)] sm:text-4xl">
+      Computer Vision &amp; Applied AI Engineering
+    </h1>
+    <p class="mt-4 max-w-2xl text-base leading-relaxed text-[var(--muted)]">
+      I build practical computer vision systems—from research-driven model
+      training in PyTorch to reliable desktop and production tooling. My work
+      focuses on face analysis, representation learning, and clean engineering
+      that holds up outside a notebook.
+    </p>
+    <div class="mt-8 flex flex-wrap items-center gap-3">
+      <a
+        href="#projects"
+        class="inline-flex items-center justify-center rounded-md border border-[var(--accent)] bg-[var(--accent)] px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90 dark:text-[#141413]"
+      >
+        View Projects
+      </a>
+      <a
+        href="https://github.com/thedeadguy"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-sm font-medium text-[var(--text)] transition-colors hover:border-[var(--muted)]"
+      >
+        GitHub
+      </a>
+    </div>
+  </section>
+
+  <!-- Featured Projects -->
+  <section
+    id="projects"
+    class="scroll-mt-24 border-t border-[var(--border)] py-14"
+  >
+    <div class="mb-8 flex items-baseline justify-between gap-4">
+      <h2 class="text-xl font-semibold tracking-tight text-[var(--text)]">
+        Featured Projects
+      </h2>
+      <span class="font-mono text-xs text-[var(--muted)]">
+        {String(projects.length).padStart(2, "0")} selected
+      </span>
+    </div>
+
+    <div class="space-y-8">
+      {projects.map((project, index) => (
+        <ProjectCard project={project} reverse={index % 2 === 1} />
+      ))}
+    </div>
+  </section>
+
+  <!-- About -->
+  <section
+    id="about"
+    class="scroll-mt-24 border-t border-[var(--border)] py-14"
+  >
+    <div class="max-w-2xl">
+      <h2 class="text-xl font-semibold tracking-tight text-[var(--text)]">
+        About
+      </h2>
+      <p class="mt-4 text-base leading-relaxed text-[var(--muted)]">
+        I focus on applied computer vision, deep learning pipelines, and
+        building clear, maintainable interfaces around ML models. I prefer
+        straightforward architectures, reproducible evaluation, and software
+        that stays easy to inspect and debug.
+      </p>
+
+      <dl class="mt-8 border-t border-[var(--border)]">
+        {skills.map((row) => (
+          <div class="grid grid-cols-1 gap-1 border-b border-[var(--border)] py-3.5 sm:grid-cols-[120px_1fr] sm:gap-4">
+            <dt class="font-mono text-xs font-medium uppercase tracking-wide text-[var(--muted)] sm:pt-0.5">
+              {row.group}
+            </dt>
+            <dd class="text-sm text-[var(--text)]">{row.items}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section
+    id="contact"
+    class="scroll-mt-24 border-t border-[var(--border)] py-14"
+  >
+    <div class="max-w-2xl">
+      <h2 class="text-xl font-semibold tracking-tight text-[var(--text)]">
+        Contact
+      </h2>
+      <p class="mt-3 text-sm leading-relaxed text-[var(--muted)]">
+        Available for computer vision engineering roles, research
+        collaborations, and select project inquiries.
+      </p>
+
+      <div class="mt-6 flex flex-col gap-4 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:flex-row sm:items-center sm:justify-between">
+        <div class="min-w-0">
+          <span class="block font-mono text-[11px] uppercase tracking-wider text-[var(--muted)]">
+            Email
+          </span>
+          <a
+            href={`mailto:${emailAddress}`}
+            class="mt-0.5 block truncate font-mono text-sm text-[var(--text)] transition-colors hover:text-[var(--accent)]"
+          >
+            {emailAddress}
+          </a>
+        </div>
+        <div class="flex shrink-0 flex-wrap items-center gap-2">
+          <button
+            id="copy-email"
+            type="button"
+            data-email={emailAddress}
+            class="inline-flex cursor-pointer items-center justify-center rounded-md border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 font-mono text-xs font-medium text-[var(--text)] transition-colors hover:border-[var(--muted)]"
+          >
+            Copy
+          </button>
+          <a
+            href={`mailto:${emailAddress}`}
+            class="inline-flex items-center justify-center rounded-md border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 font-mono text-xs font-medium text-[var(--muted)] transition-colors hover:border-[var(--muted)] hover:text-[var(--text)]"
+          >
+            Open Mail App
+          </a>
+        </div>
+      </div>
+      <p id="copy-status" role="status" aria-live="polite" class="sr-only"></p>
+
+      <div class="mt-6 flex flex-wrap items-center gap-6 text-sm">
+        <a
+          href="https://github.com/thedeadguy"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-medium text-[var(--text)] underline decoration-[var(--border)] underline-offset-4 transition-colors hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
+        >
+          GitHub
+        </a>
+        <a
+          href="https://linkedin.com/in/ravenxd0"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-medium text-[var(--text)] underline decoration-[var(--border)] underline-offset-4 transition-colors hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
+        >
+          LinkedIn
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const copyBtn = document.getElementById("copy-email");
+  const copyStatus = document.getElementById("copy-status");
+
+  if (copyBtn instanceof HTMLButtonElement) {
+    let resetTimer: number | undefined;
+
+    copyBtn.addEventListener("click", async () => {
+      const email = copyBtn.dataset.email;
+      if (!email) return;
+
+      try {
+        await navigator.clipboard.writeText(email);
+        copyBtn.textContent = "Copied!";
+        if (copyStatus)
+          copyStatus.textContent = `Copied ${email} to clipboard.`;
+      } catch {
+        copyBtn.textContent = "Copy failed";
+        if (copyStatus)
+          copyStatus.textContent = "Could not copy email address.";
+      }
+
+      if (resetTimer) window.clearTimeout(resetTimer);
+      resetTimer = window.setTimeout(() => {
+        copyBtn.textContent = "Copy";
+        if (copyStatus) copyStatus.textContent = "";
+      }, 2000);
+    });
+  }
+</script>

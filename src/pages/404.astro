@@ -1,0 +1,27 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="404: Page Not Found — paras.studio"
+  description="The requested page could not be found on paras.studio."
+  noindex={true}
+>
+  <section class="flex min-h-[55vh] flex-col items-start justify-center py-12">
+    <p class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--muted)]">
+      Error 404
+    </p>
+    <h1 class="mt-3 text-3xl font-semibold tracking-tight text-[var(--text)] sm:text-4xl">
+      Page not found
+    </h1>
+    <p class="mt-3 max-w-md text-base leading-relaxed text-[var(--muted)]">
+      The page you are looking for does not exist or may have been moved.
+    </p>
+    <a
+      href="/"
+      class="mt-8 inline-flex items-center justify-center rounded-md border border-[var(--accent)] bg-[var(--accent)] px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90 dark:text-[#141413]"
+    >
+      &larr; Back to home
+    </a>
+  </section>
+</Layout>

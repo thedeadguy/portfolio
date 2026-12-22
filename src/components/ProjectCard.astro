@@ -1,0 +1,136 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  reverse?: boolean;
+}
+
+const { project, reverse = false } = Astro.props;
+
+const tagLabelMap: Record<string, string> = {
+  'Swin Transformer': 'Swin',
+};
+
+const cardTagsByProject: Record<string, string[]> = {
+  'fas-swin': ['Python', 'PyTorch', 'OpenCV', 'Swin'],
+  'neural-face': ['Python', 'PyTorch', 'OpenCV', 'PyQt5', 'FaceNet'],
+};
+
+const visibleTags =
+  cardTagsByProject[project.id] ??
+  project.data.tags.slice(0, 4).map((tag) => tagLabelMap[tag] ?? tag);
+
+const displayMetrics = project.data.metrics?.slice(0, 4) ?? [];
+const datasetTag = project.data.tags.find((tag) => tag.includes('_')) ?? project.data.tags.at(-1);
+---
+
+<article class="grid overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)] md:grid-cols-2">
+  <div
+    class:list={[
+      'flex flex-col justify-center border-b border-[var(--border)] bg-[var(--bg)] md:border-b-0',
+      reverse ? 'md:order-2 md:border-l' : 'md:order-1 md:border-r',
+      project.data.coverImage ? 'p-4 md:p-6' : 'p-6 md:p-8',
+    ]}
+  >
+    {
+      project.data.coverImage ? (
+        <div class="w-full overflow-hidden rounded-md border border-[var(--border)] bg-[var(--surface)]">
+          <img
+            src={project.data.coverImage}
+            alt={project.data.coverAlt ?? project.data.title}
+            class="block h-auto w-full object-cover dark:brightness-90"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      ) : (
+        <div class="flex flex-col justify-center">
+          <div class="mb-6 flex items-baseline justify-between gap-3 border-b border-[var(--border)] pb-3">
+            <span class="font-mono text-[11px] font-medium uppercase tracking-wider text-[var(--muted)]">
+              {datasetTag ? `${datasetTag} · Evaluation` : 'Key Metrics'}
+            </span>
+            <span class="font-mono text-[11px] text-[var(--muted)]">
+              ISO/IEC 30107-3
+            </span>
+          </div>
+
+          {displayMetrics.length > 0 ? (
+            <dl class="grid grid-cols-2 gap-6 font-mono tabular-nums">
+              {displayMetrics.map((metric) => {
+                const [label, ...rest] = metric.split(':');
+                const value = rest.join(':').trim();
+                return (
+                  <div>
+                    <dt class="text-[11px] uppercase tracking-wider text-[var(--muted)]">
+                      {value ? label.trim() : 'Metric'}
+                    </dt>
+                    <dd class="mt-1 text-2xl font-medium tracking-tight text-[var(--text)]">
+                      {value || label.trim()}
+                    </dd>
+                  </div>
+                );
+              })}
+            </dl>
+          ) : (
+            <p class="text-sm text-[var(--muted)]">
+              {project.data.coverAlt ?? project.data.title}
+            </p>
+          )}
+        </div>
+      )
+    }
+  </div>
+
+  <div
+    class:list={[
+      'flex flex-col justify-between p-6 md:p-8',
+      reverse ? 'md:order-1' : 'md:order-2',
+    ]}
+  >
+    <div>
+      <p class="font-mono text-xs text-[var(--muted)]">{project.data.date}</p>
+      <h3 class="mt-2 text-lg font-semibold leading-snug tracking-tight text-[var(--text)]">
+        <a
+          href={`/projects/${project.id}`}
+          class="transition-colors hover:text-[var(--accent)]"
+        >
+          {project.data.title}
+        </a>
+      </h3>
+      <p class="mt-3 text-sm leading-relaxed text-[var(--muted)]">
+        {project.data.summary}
+      </p>
+
+      <ul
+        aria-label="Technologies used"
+        class="mt-5 flex flex-wrap gap-1.5 md:flex-nowrap"
+      >
+        {
+          visibleTags.map((tag) => (
+            <li class="whitespace-nowrap rounded border border-[var(--border)] bg-[var(--bg)] px-2 py-0.5 font-mono text-[11px] text-[var(--muted)]">
+              {tag}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="mt-6 flex flex-wrap items-center gap-5 border-t border-[var(--border)] pt-4 text-sm font-medium">
+      <a
+        href={`/projects/${project.id}`}
+        class="text-[var(--accent)] transition-opacity hover:opacity-80"
+      >
+        Case Study &rarr;
+      </a>
+      <a
+        href={project.data.repoUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-[var(--muted)] transition-colors hover:text-[var(--text)]"
+      >
+        GitHub
+      </a>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,221 @@
+---
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/500.css';
+import '@fontsource/ibm-plex-sans/600.css';
+import '@fontsource/ibm-plex-sans/700.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  imageAlt?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+}
+
+const {
+  title = 'paras.studio — Computer Vision & Applied AI Engineer',
+  description = 'Portfolio of Paras: practical computer vision, deep learning, and applied AI engineering case studies.',
+  image = '/og-default.png',
+  imageAlt = 'paras.studio — Paras · Computer Vision & Applied AI',
+  type = 'website',
+  noindex = false,
+} = Astro.props;
+
+const siteOrigin = Astro.site ?? new URL('https://paras.studio');
+const canonicalUrl = new URL(Astro.url.pathname, siteOrigin).toString();
+const ogImageUrl = new URL(image, siteOrigin).toString();
+
+const year = new Date().getFullYear();
+
+const navLinks = [
+  { label: 'Projects', href: '/#projects' },
+  { label: 'About', href: '/#about' },
+  { label: 'Contact', href: '/#contact' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="canonical" href={canonicalUrl} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+
+    <!-- Open Graph -->
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content="paras.studio" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+
+    <script is:inline>
+      (() => {
+        try {
+          const stored = localStorage.getItem('theme');
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          const isDark = stored === 'dark' || (stored === null && prefersDark);
+          document.documentElement.classList.toggle('dark', isDark);
+        } catch {
+          // Ignore storage access errors in restricted contexts.
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:border focus:border-border focus:bg-surface focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:text-text"
+    >
+      Skip to content
+    </a>
+
+    <header class="sticky top-0 z-50 border-b border-border bg-bg">
+      <div class="mx-auto flex h-16 max-w-4xl items-center justify-between gap-4 px-6">
+        <a
+          href="/"
+          class="font-mono text-sm font-medium tracking-tight text-text transition-colors hover:text-accent"
+        >
+          paras.studio
+        </a>
+
+        <div class="flex items-center gap-5 sm:gap-6">
+          <nav aria-label="Primary" class="flex items-center gap-4 sm:gap-6">
+            {
+              navLinks.map((link) => (
+                <a
+                  href={link.href}
+                  class="text-sm text-muted transition-colors hover:text-text"
+                >
+                  {link.label}
+                </a>
+              ))
+            }
+          </nav>
+
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label="Switch to dark mode"
+            aria-pressed="false"
+            class="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-md border border-border bg-surface text-muted transition-colors hover:text-text"
+          >
+            <svg
+              class="hidden h-4 w-4 dark:block"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2"></path>
+              <path d="M12 20v2"></path>
+              <path d="m4.93 4.93 1.41 1.41"></path>
+              <path d="m17.66 17.66 1.41 1.41"></path>
+              <path d="M2 12h2"></path>
+              <path d="M20 12h2"></path>
+              <path d="m6.34 17.66-1.41 1.41"></path>
+              <path d="m19.07 4.93-1.41 1.41"></path>
+            </svg>
+            <svg
+              class="block h-4 w-4 dark:hidden"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="mx-auto w-full max-w-4xl flex-1 px-6 py-12">
+      <slot />
+    </main>
+
+    <footer class="border-t border-border bg-bg">
+      <div class="mx-auto flex max-w-4xl flex-col gap-3 px-6 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+        <p class="font-mono text-xs">© {year} paras.studio</p>
+        <nav aria-label="Footer" class="flex items-center gap-5">
+          {
+            navLinks.map((link) => (
+              <a
+                href={link.href}
+                class="transition-colors hover:text-text"
+              >
+                {link.label}
+              </a>
+            ))
+          }
+        </nav>
+      </div>
+    </footer>
+
+    <script>
+      const root = document.documentElement;
+      const toggle = document.getElementById('theme-toggle');
+
+      function syncToggleState() {
+        if (!toggle) return;
+        const isDark = root.classList.contains('dark');
+        toggle.setAttribute('aria-pressed', String(isDark));
+        toggle.setAttribute(
+          'aria-label',
+          isDark ? 'Switch to light mode' : 'Switch to dark mode'
+        );
+      }
+
+      syncToggleState();
+
+      toggle?.addEventListener('click', () => {
+        const nextIsDark = !root.classList.contains('dark');
+        root.classList.toggle('dark', nextIsDark);
+        try {
+          localStorage.setItem('theme', nextIsDark ? 'dark' : 'light');
+        } catch {
+          // Ignore storage access errors in restricted contexts.
+        }
+        syncToggleState();
+      });
+
+      const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+      mediaQuery.addEventListener('change', (event) => {
+        try {
+          if (localStorage.getItem('theme') !== null) return;
+        } catch {
+          // Ignore storage access errors and follow system preference.
+        }
+        root.classList.toggle('dark', event.matches);
+        syncToggleState();
+      });
+    </script>
+  </body>
+</html>
