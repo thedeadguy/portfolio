@@ -8,7 +8,7 @@
   >
     <title id="fas-pipeline-title">FAS-Swin pipeline architecture</title>
     <desc id="fas-pipeline-desc">
-      Input Frame flows to MTCNN Crop (+10%), then Swin-Tiny + 2D FFT High-Pass (r=15), then FrequencyAwareLoss, producing Real or Spoof classification.
+      Input Frame flows to MTCNN Crop (+10%), then Swin-Tiny + 2D FFT High-Pass (r=25), then FrequencyAwareLoss, producing Real or Spoof classification.
     </desc>
 
     <!-- Arrows -->
@@ -50,7 +50,7 @@
       Swin-Tiny + 2D FFT
     </text>
     <text x="407" y="73" text-anchor="middle" fill="var(--muted)" font-family="var(--font-mono)" font-size="9.5">
-      High-Pass Filter (r=15)
+      High-Pass Filter (r=25)
     </text>
 
     <!-- Stage 4: FrequencyAwareLoss -->

@@ -1,43 +1,87 @@
-# Astro Starter Kit: Minimal
+# paras.studio
 
-```sh
-pnpm create astro@latest -- --template minimal
-```
+Personal portfolio and technical case studies for Paras — focused on Computer Vision and Applied AI engineering.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+<!-- Live site: [https://paras.studio](https://paras.studio) -->
 
-## 🚀 Project Structure
+## Stack
 
-Inside of your Astro project, you'll see the following folders and files:
+- **Framework:** [Astro](https://astro.build) (static output)
+- **Styling:** Tailwind CSS v4 (`@tailwindcss/vite`, `@tailwindcss/typography`) with CSS custom properties — no `tailwind.config.js`
+- **Typography:** IBM Plex Sans (`400`, `500`, `600`, `700`) and IBM Plex Mono (`400`, `500`) bundled via `@fontsource`
+- **Content:** Astro Content Collections (`src/content.config.ts`) for Markdown project case studies
+- **SEO:** `@astrojs/sitemap`, canonical URLs, Open Graph / Twitter metadata, `robots.txt`, and static `1200×630` preview image
+
+## Design System
+
+Minimalist **Warm Paper + Cobalt** palette with light/dark theme support (persisted in `localStorage` with `prefers-color-scheme` fallback and a pre-paint `<script is:inline>` to avoid theme flash):
+
+| Token | Light | Dark |
+| :--- | :--- | :--- |
+| `--bg` | `#FAFAF7` | `#141413` |
+| `--surface` | `#FFFFFF` | `#1E1E1C` |
+| `--border` | `#E6E4DD` | `#2E2E2B` |
+| `--text` | `#1A1A18` | `#F4F3EF` |
+| `--muted` | `#57554E` | `#A6A39B` |
+| `--accent` | `#1D4ED8` | `#60A5FA` |
+
+## Project Structure
 
 ```text
 /
 ├── public/
+│   ├── images/              # Project screenshots (e.g. neural-face.png)
+│   ├── favicon.svg          # Theme-aware monochrome SVG favicon
+│   ├── og-default.png       # 1200×630 Open Graph preview image
+│   └── robots.txt           # Crawler rules + sitemap pointer
 ├── src/
-│   └── pages/
-│       └── index.astro
+│   ├── components/
+│   │   ├── FasPipelineDiagram.astro
+│   │   └── ProjectCard.astro
+│   ├── content/
+│   │   └── projects/        # Markdown case studies
+│   ├── layouts/
+│   │   └── Layout.astro     # Base layout, SEO tags, sticky header & footer
+│   ├── pages/
+│   │   ├── projects/
+│   │   │   └── [slug].astro # Dynamic case-study route
+│   │   ├── 404.astro
+│   │   └── index.astro
+│   ├── styles/
+│   │   └── global.css       # Tailwind v4 imports, @theme, and color tokens
+│   └── content.config.ts    # Content Collection schema
+├── astro.config.mjs
 └── package.json
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Adding a Project Case Study
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+Add a new `.md` file under `src/content/projects/` with the following frontmatter (validated by [src/content.config.ts](src/content.config.ts)):
 
-Any static assets, like images, can be placed in the `public/` directory.
+```yaml
+---
+title: "Project Title"
+date: "Month YYYY"
+summary: "Short one-to-two sentence summary."
+repoUrl: "https://github.com/thedeadguy/repo"
+tags:
+  - Python
+  - PyTorch
+order: 3
+metrics: # optional
+  - "Metric: value"
+coverImage: "/images/project.png" # optional
+coverAlt: "Accessible description of the image" # optional
+---
+```
 
-## 🧞 Commands
+Astro automatically generates `/projects/<filename>/` and orders cards on `/` by `order`.
 
-All commands are run from the root of the project, from a terminal:
+## Commands
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+| Command | Action |
+| :--- | :--- |
+| `pnpm install` | Install dependencies |
+| `pnpm dev` | Start local dev server at `http://localhost:4321` |
+| `pnpm build` | Build static site and sitemap into `./dist/` |
+| `pnpm preview` | Preview the production build locally |
