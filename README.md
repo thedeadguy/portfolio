@@ -2,7 +2,7 @@
 
 Personal portfolio and technical case studies for Paras — focused on Computer Vision and Applied AI engineering.
 
-Live site: [https://itsparas.workers.dev](https://itsparas.workers.dev)
+Live site: [https://portfolio.itsparas.workers.dev](https://portfolio.itsparas.workers.dev)
 
 ## Stack
 
